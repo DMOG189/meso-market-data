@@ -1,8 +1,15 @@
-# Checks the public Free Market price file on maplestory-classic.com every 15 minutes (so at least every hour)
-# and publishes it on the "data" branch, where any web page (like the Meso Market page on Wix)
-# can read it. Only the newest copy is kept, so the repository stays small.
-# Run it by hand with "wait" (minutes) to keep checking every 5 minutes until newer prices show up, e.g. while the
-# source site is down. When the source can't be reached the run ends quietly and keeps the previous prices.
+# Checks the public Free Market price file on maplestory-classic.com and publishes it on the "data" branch,
+# where any web page (like the Meso Market page on Wix) can read it. Only the newest copy is kept, so the
+# repository stays small.
+#
+# GitHub starts this schedule far less often than every 15 minutes (in practice 1 to 5 times a day). So when our
+# copy is older than 18 hours (new prices are due), a scheduled run stays alive and asks the source every
+# 15 minutes for up to 5 hours. These checks are "has it changed?" requests: the source answers with an empty
+# "304 Not Modified" unless there is a new file, so nothing is downloaded while nothing changed.
+#
+# Run it by hand with "wait" (minutes) to keep checking until newer prices show up, e.g. while the source site is
+# down. When the source can't be reached the run ends quietly and keeps the previous prices. When the source has
+# not published anything new for more than 36 hours the run shows a yellow warning.
 name: Copy prices
 
 on:
@@ -11,7 +18,7 @@ on:
   workflow_dispatch:
     inputs:
       wait:
-        description: 'Keep checking every 5 minutes for up to this many minutes until newer prices appear (0 = check once)'
+        description: 'Keep checking every 15 minutes for up to this many minutes until newer prices appear (0 = check once)'
         required: false
         default: '0'
 
@@ -33,60 +40,130 @@ jobs:
         env:
           WAIT_MINUTES: ${{ github.event.inputs.wait || '0' }}
           MANUAL: ${{ github.event_name == 'workflow_dispatch' }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           python3 - <<'PY'
-          import json, os, time, urllib.request
+          import datetime, json, os, time, urllib.error, urllib.request
+          REPO = os.environ["GITHUB_REPOSITORY"]
           SRC = "https://maplestory-classic.com/market.json"
-          UA = {"User-Agent": "meso-market-relay (+https://github.com/%s)" % os.environ["GITHUB_REPOSITORY"]}
-          wait = max(0, min(340, int(float(os.environ.get("WAIT_MINUTES") or 0))))
+          META_RAW = "https://raw.githubusercontent.com/%s/data/meta.json" % REPO
+          META_API = "https://api.github.com/repos/%s/contents/meta.json?ref=data" % REPO
+          UA = {"User-Agent": "meso-market-relay (+https://github.com/%s)" % REPO}
+          POLL_S = 900            # time between checks while waiting: the 15 minutes we promise the source
+          RETRY_S = 10            # pause between tries of one check
+          AUTO_WAIT_AFTER_H = 18  # a scheduled run keeps checking when our copy is older than this
+          AUTO_WAIT_S = 300 * 60  # ... for up to 5 hours
+          STALE_WARN_H = 36       # warn when the source itself has published nothing new for this long
+
           manual = os.environ.get("MANUAL") == "true"
-          deadline = time.time() + wait * 60
+          wait_s = max(0, min(340, int(float(os.environ.get("WAIT_MINUTES") or 0)))) * 60
+
+          def age_h(stamp):
+              try:
+                  t = datetime.datetime.fromisoformat(str(stamp).replace("Z", "+00:00"))
+                  if t.tzinfo is None:
+                      t = t.replace(tzinfo=datetime.timezone.utc)
+                  return (datetime.datetime.now(datetime.timezone.utc) - t).total_seconds() / 3600
+              except Exception:
+                  return None
+
+          def read_json(url, headers):
+              """The JSON at url, {} when it does not exist (404), None when it could not be read."""
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=20) as r:
+                      return json.load(r)
+              except urllib.error.HTTPError as e:
+                  return {} if e.code == 404 else None
+              except Exception:
+                  return None
 
           def published():
-              url = "https://raw.githubusercontent.com/%s/data/meta.json?t=%d" % (os.environ["GITHUB_REPOSITORY"], time.time())
-              try:
-                  with urllib.request.urlopen(url, timeout=20) as r:
-                      return json.load(r).get("updatedAt", "")
-              except Exception:
-                  return ""
+              """meta.json of the copy we publish; {} when there is no copy yet; None when it could not be read."""
+              for i in range(3):
+                  got = read_json(META_RAW + "?t=%d" % time.time(), UA)
+                  if got is not None:
+                      return got
+                  time.sleep(RETRY_S / 2 * (i + 1))
+              api = dict(UA, Accept="application/vnd.github.raw+json")
+              if os.environ.get("GH_TOKEN"):
+                  api["Authorization"] = "Bearer " + os.environ["GH_TOKEN"]
+              return read_json(META_API, api)
 
-          def download():
+          def fetch(etag):
+              """('new', raw, data, headers) | ('same', None, None, headers) when the source says the file has not changed
+              | ('down', None, None, None) when the file could not be fetched or is not the price list."""
+              headers = dict(UA)
+              if etag:
+                  headers["If-None-Match"] = etag
               for i in range(3):
                   try:
-                      with urllib.request.urlopen(urllib.request.Request(SRC, headers=UA), timeout=90) as r:
-                          raw = r.read()
+                      with urllib.request.urlopen(urllib.request.Request(SRC, headers=headers), timeout=90) as r:
+                          raw, got = r.read(), r.headers
                       data = json.loads(raw)
                       items = data.get("items")
                       if isinstance(items, list) and len(items) >= 100 and "updatedAt" in data:
-                          return raw, data
+                          return "new", raw, data, got
                       print("The downloaded file does not look like the price list.")
+                  except urllib.error.HTTPError as e:
+                      if e.code == 304:
+                          return "same", None, None, e.headers
+                      print("Could not get the price file: HTTP", e.code)
                   except Exception as e:
                       print("Could not get the price file:", e)
-                  time.sleep(10 * (i + 1))
-              return None, None
+                  time.sleep(RETRY_S * (i + 1))
+              return "down", None, None, None
+
+          pub = published()
+          known = pub is not None
+          old = (pub or {}).get("updatedAt", "")
+          etag = (pub or {}).get("etag", "")
+          force = manual and not wait_s   # a plain manual run republishes even when nothing changed, as before
+          if not manual and not wait_s and old and (age_h(old) or 0) > AUTO_WAIT_AFTER_H:
+              wait_s = AUTO_WAIT_S
+              print("Our copy is %.0f hours old; checking every %d minutes for up to %d minutes."
+                    % (age_h(old), POLL_S // 60, wait_s // 60))
+          deadline = time.time() + wait_s
 
           ok = changed = False
-          new = ""
+          new = last_modified = ""
+          checks = 0
           while True:
-              raw, data = download()
-              if data:
-                  new, old = data["updatedAt"], published()
-                  ok, changed = True, new != old
-                  print("source updatedAt:", new, "| published copy:", old or "none", "| items:", len(data["items"]))
+              checks += 1
+              if not known and checks > 1:   # our own copy could not be read before: try again
+                  pub = published()
+                  known = pub is not None
+                  old, etag = (pub or {}).get("updatedAt", ""), (pub or {}).get("etag", "") or etag
+              state, raw, data, got = fetch("" if force else etag)
+              if state == "new":
+                  new = data["updatedAt"]
+                  ok, changed = True, known and new != old
+                  etag, last_modified = got.get("ETag") or "", got.get("Last-Modified") or ""
+                  print("source updatedAt:", new, "| published copy:", (old or "none") if known else "unknown",
+                        "| items:", len(data["items"]))
                   open("market.json", "wb").write(raw)
-                  if changed or not wait:
-                      break
-              if time.time() + 300 > deadline:
+              elif state == "same":
+                  new, ok, changed = old, True, False
+                  last_modified = got.get("Last-Modified") or last_modified
+                  print("source updatedAt:", new, "| published copy:", old, "| not changed (304)")
+              if (ok and (changed or not wait_s)) or time.time() + POLL_S > deadline:
                   break
-              print("No newer prices yet; checking again in 5 minutes.")
-              time.sleep(300)
+              print("No newer prices yet; checking again in %d minutes." % (POLL_S // 60))
+              time.sleep(POLL_S)
+
+          if not known and not force:
+              print("::warning title=Copy prices::Our published copy could not be read (GitHub raw and API), so new and old "
+                    "prices could not be compared. Nothing is republished in this run; the next run checks again.")
           if not ok:
               print("::notice::maplestory-classic.com could not be reached; the site keeps the previous prices.")
+          elif not changed and (age_h(new) or 0) > STALE_WARN_H:
+              print("::warning title=Price source is not updating::maplestory-classic.com has published no new prices for "
+                    "%.0f hours (its file says updatedAt %s, Last-Modified %s). Our copy matches it; checked %d time(s) in this run."
+                    % (age_h(new), new, last_modified or "?", checks))
+          json.dump({"etag": etag, "lastModified": last_modified}, open("source-headers.json", "w"))
           with open(os.environ["GITHUB_OUTPUT"], "a") as out:
               out.write("ok=%s\n" % ("true" if ok else "false"))
               out.write("updated_at=%s\n" % new)
-              # A plain manual run (no waiting) republishes even when nothing changed, as before.
-              out.write("publish=%s\n" % ("true" if ok and (changed or (manual and not wait)) else "false"))
+              out.write("publish=%s\n" % ("true" if ok and raw and (changed or force) else "false"))
           PY
 
       - name: Publish to the data branch
@@ -107,6 +184,11 @@ jobs:
               "items": items,
               "source": "https://maplestory-classic.com/market.json",
           }
+          # The source file's ETag and Last-Modified: the next run sends the ETag back, so an unchanged file is not downloaded again.
+          try:
+              meta.update({k: v for k, v in json.load(open("../source-headers.json")).items() if v})
+          except Exception:
+              pass
           json.dump(meta, open("meta.json", "w"))
           PY
           git init -q -b data
