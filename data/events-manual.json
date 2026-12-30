@@ -33,9 +33,21 @@
      "start": "2026-11-18T18:00:00Z", "startOrig": "after the Nov 18 maintenance",
      "text": {"en": "New outfits and a Black Friday Mystery Fashion Crate. End date in Nexon's post.", "he": "בגדים חדשים וקופסת אופנה מסתורית לבלאק פריידיי. תאריך הסיום בפוסט של נקסון."},
      "url": "https://www.nexon.com/maplestory/news/sale/47857/classic-world-cash-shop-update-nov-18"},
-    {"id": "update-2026-12-09", "type": "update", "title": {"en": "Guilds update", "he": "עדכון גילדות"},
-     "start": "2026-12-09T13:00:00Z", "dateOnly": true, "startOrig": "Dec 9 (time not announced yet)",
-     "text": {"en": "Guilds (formed in Lith Harbor), a Forgotten Hollow party quest and a returning Christmas town. Usually comes with a maintenance that morning (US time).", "he": "גילדות (נוצרות ב-Lith Harbor), משימת קבוצה ב-Forgotten Hollow ועיר חג המולד חוזרת. בדרך כלל מגיע עם תחזוקה בבוקר (שעון ארה\"ב)."},
-     "url": "https://www.twitch.tv/videos/2903422352?t=5h18m55s"}
+    {"id": "update-2026-12-09", "type": "update", "title": {"en": "December update: Hearth and Hollow (v3.0.0)", "he": "עדכון דצמבר: Hearth and Hollow (v3.0.0)"},
+     "start": "2026-12-09T19:00:00Z", "dateOnly": true, "startOrig": "Dec 9, after the maintenance",
+     "text": {"en": "Guilds (created in Lith Harbor), The Road Home party quest and the new boss King Clang.", "he": "גילדות (נוצרות ב-Lith Harbor), משימת הקבוצה The Road Home והבוס החדש King Clang."},
+     "url": "https://www.nexon.com/maplestory/news/update/49578/december-update-hearth-and-hollow-patch-notes"},
+    {"id": "ev-happyville-2026", "type": "event", "title": {"en": "Happyville", "he": "Happyville (עיר חג המולד)"},
+     "start": "2026-12-09T19:00:00Z", "end": "2027-01-05T23:59:00Z", "startOrig": "after the Dec 9 maintenance", "endOrig": "Jan 5, 11:59 PM UTC",
+     "text": {"en": "Lv. 10+. Talk to Rooney in Ellinia: tree decorating, Rudolph quests and weekly gifts.", "he": "רמה 10+. מתחילים אצל Rooney ב-Ellinia: קישוט עצים, משימות של Rudolph ומתנות שבועיות."},
+     "url": "https://www.nexon.com/maplestory/news/update/49578/december-update-hearth-and-hollow-patch-notes"},
+    {"id": "ev-new-year-2027", "type": "event", "title": {"en": "New Year's Celebration", "he": "חגיגת השנה החדשה"},
+     "start": "2026-12-31T00:00:00Z", "end": "2027-01-01T23:59:00Z", "startOrig": "Dec 31, 12:00 AM UTC", "endOrig": "Jan 1, 11:59 PM UTC",
+     "text": {"en": "Lv. 10+. Two days only: fireworks from the Maple Administrator, and New Year Hill with buffs and a shop.", "he": "רמה 10+. יומיים בלבד: זיקוקים אצל Maple Administrator, ו-New Year Hill עם באפים וחנות."},
+     "url": "https://www.nexon.com/maplestory/news/update/49578/december-update-hearth-and-hollow-patch-notes"},
+    {"id": "ev-winter-box-2027", "type": "event", "title": {"en": "Winter Box", "he": "Winter Box (קופסאות חורף)"},
+     "start": "2027-01-06T00:00:00Z", "end": "2027-01-19T23:59:00Z", "startOrig": "Jan 6, 12:00 AM UTC", "endOrig": "Jan 19, 11:59 PM UTC",
+     "text": {"en": "Lv. 10+. Take the quest from Polar Bear Poch in Henesys or Kerning City and hunt monsters for Winter Boxes. Unopened boxes expire when it ends.", "he": "רמה 10+. לוקחים את המשימה מ-Polar Bear Poch ב-Henesys או ב-Kerning City וצדים מפלצות בשביל קופסאות. קופסאות שלא נפתחו פגות בסוף האירוע."},
+     "url": "https://www.nexon.com/maplestory/news/update/49578/december-update-hearth-and-hollow-patch-notes"}
   ]
 }
