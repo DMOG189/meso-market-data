@@ -1,6 +1,925 @@
 {
- "note": "NX / Cash Shop items. 'crates' = Mystery Fashion Crate rotations (items come only from the crate). The 18.11 list is from Daniel's in-game screenshots (Cash Shop > SPECIAL), names checked against Classic World game data (maplestory.io MCW). Earlier rotations and styles come from MapleClassic Wiki (CC BY-NC-SA 4.0); every entry links Nexon's post.",
+ "note": "NX / Cash Shop items. 'crates' = Mystery Fashion Crate rotations (items come only from the crate). December crates, rates, styles and sales: read on Nexon's own posts on 30.12.2026 (each entry links its post; 'rates' = Nexon's drop rate in %, from 'ratesUrl'). The 18.11 list is from in-game screenshots (Cash Shop > SPECIAL). Item ids and types: Classic World game data (maplestory.io MCW 3.1). Earlier rotations and styles come from MapleClassic Wiki (CC BY-NC-SA 4.0). Fields ending in He are the Hebrew text. Sales with a past 'end' are hidden by the app.",
  "crates": [
+  {
+   "id": "mfc-2026-12-23",
+   "name": "Mystery Fashion Crate",
+   "start": "2026-12-23T08:00:00Z",
+   "end": "2027-01-06T07:59:00Z",
+   "endOrig": "Jan 6, 7:59 AM UTC",
+   "nx": 3500,
+   "bundle": {
+    "n": 11,
+    "nx": 35000,
+    "was": 38500
+   },
+   "lasts": "7 days",
+   "rates": {
+    "Silver Chain Hat": 2.0,
+    "Seraphim Suit": 2.0,
+    "Seraphim Dress": 2.0,
+    "Seraphim Cape": 1.0,
+    "Dark Seraphim": 1.0,
+    "Gold Angora Gatsby": 2.0,
+    "Silver Angora Gatsby": 2.0,
+    "Silver Angora Fur Dress": 2.0,
+    "Gold Angora Fur Dress": 2.0,
+    "White Fur Overcoat": 2.0,
+    "Snow Flake Hat": 2.0,
+    "Snowflake Knit": 2.0,
+    "Luxury Wristwatch": 1.0,
+    "Blizzard Stick": 1.0,
+    "Nordic Knitted Beanie": 2.5,
+    "Green Knitted Gumball": 2.5,
+    "Snow Bear Beanie": 2.5,
+    "Knit Flower Hairband": 1.5,
+    "Beanie Headphone": 2.5,
+    "Fashionable Checkerwear": 2.5,
+    "Red Layered Hooded Shirt": 2.0,
+    "All-Star Blue Jeans": 2.5,
+    "Natural Galoshes": 3.0,
+    "Celeste Blue Double Coat": 2.5,
+    "Navy Hoodie": 2.5,
+    "Blue Skinny Jeans": 2.5,
+    "Custom Blue High Tops": 2.5,
+    "Fur Vest": 2.5,
+    "Vintage Black Jeans": 2.5,
+    "White Boots": 2.5,
+    "Tiger-Print Cap": 2.5,
+    "Tiger-Print Scarf & Top": 2.5,
+    "Tiger-Print Leggings": 2.5,
+    "\"Black Tie Affair\" Dress Shirt": 2.5,
+    "\"Black Tie Affair\" Dress Pants": 2.5,
+    "Rabbit Fur Dress": 2.0,
+    "Pointed Double Coat": 2.5,
+    "Red Hip-Hop Pants": 2.5,
+    "Cold Sweat": 1.0,
+    "Jester Mask": 1.0,
+    "Pink Sunglasses": 1.0,
+    "Mini-Mini Slime": 1.0,
+    "Cotton Blanket": 1.0,
+    "Green Nymph Wing": 1.0,
+    "Brown Puppy Ears": 1.5,
+    "Puppy Slippers": 2.0,
+    "Puffram Hat": 2.0,
+    "Puffram Onesie": 2.0,
+    "Puffram Shoes": 2.0,
+    "Puffram Gloves": 2.0
+   },
+   "ratesUrl": "https://www.nexon.com/maplestory/general-post/46331",
+   "url": "https://www.nexon.com/maplestory/news/sale/49640/classic-world-cash-shop-update-dec-23",
+   "source": "Nexon's post of 23.12 and its rates page",
+   "items": [
+    {
+     "n": "Silver Chain Hat",
+     "id": 1007067,
+     "type": "Hat"
+    },
+    {
+     "n": "Seraphim Suit",
+     "id": 1057121,
+     "type": "Overall"
+    },
+    {
+     "n": "Seraphim Dress",
+     "id": 1057212,
+     "type": "Overall"
+    },
+    {
+     "n": "Seraphim Cape",
+     "id": 1107029,
+     "type": "Cape"
+    },
+    {
+     "n": "Dark Seraphim",
+     "id": 1702175,
+     "type": "Weapon cover",
+     "cover": "any weapon"
+    },
+    {
+     "n": "Gold Angora Gatsby",
+     "id": 1007215,
+     "type": "Hat"
+    },
+    {
+     "n": "Silver Angora Gatsby",
+     "id": 1007216,
+     "type": "Hat"
+    },
+    {
+     "n": "Silver Angora Fur Dress",
+     "id": 1057235,
+     "type": "Overall"
+    },
+    {
+     "n": "Gold Angora Fur Dress",
+     "id": 1057236,
+     "type": "Overall"
+    },
+    {
+     "n": "White Fur Overcoat",
+     "id": 1057114,
+     "type": "Overall"
+    },
+    {
+     "n": "Snow Flake Hat",
+     "id": 1007478,
+     "type": "Hat"
+    },
+    {
+     "n": "Snowflake Knit",
+     "id": 1057350,
+     "type": "Overall"
+    },
+    {
+     "n": "Luxury Wristwatch",
+     "id": 1087048,
+     "type": "Gloves"
+    },
+    {
+     "n": "Blizzard Stick",
+     "id": 1702198,
+     "type": "Weapon cover",
+     "cover": "any weapon"
+    },
+    {
+     "n": "Nordic Knitted Beanie",
+     "id": 1007371,
+     "type": "Hat"
+    },
+    {
+     "n": "Green Knitted Gumball",
+     "id": 1007272,
+     "type": "Hat"
+    },
+    {
+     "n": "Snow Bear Beanie",
+     "id": 1007763,
+     "type": "Hat"
+    },
+    {
+     "n": "Knit Flower Hairband",
+     "id": 1007584,
+     "type": "Hat"
+    },
+    {
+     "n": "Beanie Headphone",
+     "id": 1007628,
+     "type": "Hat"
+    },
+    {
+     "n": "Fashionable Checkerwear",
+     "id": 1057349,
+     "type": "Overall"
+    },
+    {
+     "n": "Red Layered Hooded Shirt",
+     "id": 1047153,
+     "type": "Top"
+    },
+    {
+     "n": "All-Star Blue Jeans",
+     "id": 1067118,
+     "type": "Bottom"
+    },
+    {
+     "n": "Natural Galoshes",
+     "id": 1077144,
+     "type": "Shoes"
+    },
+    {
+     "n": "Celeste Blue Double Coat",
+     "id": 1047190,
+     "type": "Top"
+    },
+    {
+     "n": "Navy Hoodie",
+     "id": 1047222,
+     "type": "Top"
+    },
+    {
+     "n": "Blue Skinny Jeans",
+     "id": 1067077,
+     "type": "Bottom"
+    },
+    {
+     "n": "Custom Blue High Tops",
+     "id": 1077158,
+     "type": "Shoes"
+    },
+    {
+     "n": "Fur Vest",
+     "id": 1047243,
+     "type": "Top"
+    },
+    {
+     "n": "Vintage Black Jeans",
+     "id": 1067126,
+     "type": "Bottom"
+    },
+    {
+     "n": "White Boots",
+     "id": 1077197,
+     "type": "Shoes"
+    },
+    {
+     "n": "Tiger-Print Cap",
+     "id": 1007536,
+     "type": "Hat"
+    },
+    {
+     "n": "Tiger-Print Scarf & Top",
+     "id": 1047241,
+     "type": "Top"
+    },
+    {
+     "n": "Tiger-Print Leggings",
+     "id": 1067180,
+     "type": "Bottom"
+    },
+    {
+     "n": "\"Black Tie Affair\" Dress Shirt",
+     "id": 1047197,
+     "type": "Top"
+    },
+    {
+     "n": "\"Black Tie Affair\" Dress Pants",
+     "id": 1067147,
+     "type": "Bottom"
+    },
+    {
+     "n": "Rabbit Fur Dress",
+     "id": 1057185,
+     "type": "Overall"
+    },
+    {
+     "n": "Pointed Double Coat",
+     "id": 1047169,
+     "type": "Top"
+    },
+    {
+     "n": "Red Hip-Hop Pants",
+     "id": 1067000,
+     "type": "Bottom"
+    },
+    {
+     "n": "Cold Sweat",
+     "id": 1017085,
+     "type": "Face accessory"
+    },
+    {
+     "n": "Jester Mask",
+     "id": 1017055,
+     "type": "Face accessory"
+    },
+    {
+     "n": "Pink Sunglasses",
+     "id": 1027058,
+     "type": "Eye accessory"
+    },
+    {
+     "n": "Mini-Mini Slime",
+     "id": 1107078,
+     "type": "Cape"
+    },
+    {
+     "n": "Cotton Blanket",
+     "id": 1107044,
+     "type": "Cape"
+    },
+    {
+     "n": "Green Nymph Wing",
+     "id": 1107003,
+     "type": "Cape"
+    },
+    {
+     "n": "Brown Puppy Ears",
+     "id": 1007511,
+     "type": "Hat"
+    },
+    {
+     "n": "Puppy Slippers",
+     "id": 1077117,
+     "type": "Shoes"
+    },
+    {
+     "n": "Puffram Hat",
+     "id": 1007760,
+     "type": "Hat"
+    },
+    {
+     "n": "Puffram Onesie",
+     "id": 1057440,
+     "type": "Overall"
+    },
+    {
+     "n": "Puffram Shoes",
+     "id": 1077247,
+     "type": "Shoes"
+    },
+    {
+     "n": "Puffram Gloves",
+     "id": 1087083,
+     "type": "Gloves"
+    }
+   ]
+  },
+  {
+   "id": "mfc-holiday-2026-12-16",
+   "name": "Holiday Mystery Fashion Crate",
+   "start": "2026-12-16T08:00:00Z",
+   "end": "2026-12-30T07:59:00Z",
+   "endOrig": "Dec 30, 7:59 AM UTC",
+   "nx": 4900,
+   "bundle": {
+    "n": 11,
+    "nx": 49000,
+    "was": 53900
+   },
+   "lasts": "7 days",
+   "rates": {
+    "Santa Boy Hat": 2.0,
+    "Santa Boy Overall": 2.0,
+    "Santa Boy Boots": 2.0,
+    "Santa Girl Hat": 2.0,
+    "Santa Girl Overall": 1.5,
+    "Santa Girl Boots": 2.0,
+    "Santa Hat": 2.0,
+    "Mrs. Claus Costume": 2.0,
+    "Christmas Casual Outfit": 2.0,
+    "Red Santa Boots": 2.5,
+    "Black Santa Boots": 2.5,
+    "Santa Gloves": 2.0,
+    "Santa Beard": 2.0,
+    "Santa Buddy": 1.0,
+    "Rudi's Hat": 2.5,
+    "Rudi's Outfit": 2.5,
+    "Rudolph Slippers": 2.5,
+    "Rudolph Stick": 1.0,
+    "Reindeer Hat": 2.5,
+    "Reindeer Suit": 2.5,
+    "Star Face Painting": 1.0,
+    "Christmas Cape": 1.0,
+    "Snowman Cape": 1.0,
+    "Snowy Christmas Label Ring": 1.0,
+    "Snowy Christmas Chat Ring": 1.0,
+    "Maplemas Light Hairband": 2.0,
+    "Red Festive Gumball": 2.5,
+    "White Festive Gumball": 2.5,
+    "Christmas Padded Jacket": 2.5,
+    "Snowman Padded Jacket": 2.5,
+    "Red Checkered Pants": 2.5,
+    "White Checkered Pants": 2.5,
+    "Fluffy Slippers": 2.5,
+    "Snowman Mask": 2.0,
+    "Snowman Costume": 2.0,
+    "Snowman Gloves": 2.0,
+    "Raccoon Earmuffs": 2.0,
+    "Orange Snowflake Sweater": 2.5,
+    "Red Sweater": 2.5,
+    "Red Plaid Duffle Coat": 2.5,
+    "Red Double Coat": 2.5,
+    "Preppy Red and White": 2.5,
+    "Brown Bubble Jeans": 2.5,
+    "Plaid Roll-Up Jeans": 2.5,
+    "Two-Tone White Jeans": 2.5,
+    "Red and Black Warm-ups": 2.5,
+    "Neon Amulet": 1.0,
+    "Snow Earrings": 1.0,
+    "Santa Sack": 1.0,
+    "White Seal Pillow": 1.0
+   },
+   "ratesUrl": "https://www.nexon.com/maplestory/general-post/49178",
+   "url": "https://www.nexon.com/maplestory/news/sale/49468/classic-world-cash-shop-update-dec-16",
+   "source": "Nexon's post of 16.12 and its rates page",
+   "items": [
+    {
+     "n": "Santa Boy Hat",
+     "id": 1007158,
+     "type": "Hat"
+    },
+    {
+     "n": "Santa Boy Overall",
+     "id": 1057106,
+     "type": "Overall"
+    },
+    {
+     "n": "Santa Boy Boots",
+     "id": 1077063,
+     "type": "Shoes"
+    },
+    {
+     "n": "Santa Girl Hat",
+     "id": 1007195,
+     "type": "Hat"
+    },
+    {
+     "n": "Santa Girl Overall",
+     "id": 1057179,
+     "type": "Overall"
+    },
+    {
+     "n": "Santa Girl Boots",
+     "id": 1077083,
+     "type": "Shoes"
+    },
+    {
+     "n": "Santa Hat",
+     "id": 1007034,
+     "type": "Hat"
+    },
+    {
+     "n": "Mrs. Claus Costume",
+     "id": 1057054,
+     "type": "Overall"
+    },
+    {
+     "n": "Christmas Casual Outfit",
+     "id": 1057397,
+     "type": "Overall"
+    },
+    {
+     "n": "Red Santa Boots",
+     "id": 1077038,
+     "type": "Shoes"
+    },
+    {
+     "n": "Black Santa Boots",
+     "id": 1077033,
+     "type": "Shoes"
+    },
+    {
+     "n": "Santa Gloves",
+     "id": 1087007,
+     "type": "Gloves"
+    },
+    {
+     "n": "Santa Beard",
+     "id": 1017007,
+     "type": "Face accessory"
+    },
+    {
+     "n": "Santa Buddy",
+     "id": 1702197,
+     "type": "Weapon cover",
+     "cover": "any weapon"
+    },
+    {
+     "n": "Rudi's Hat",
+     "id": 1007769,
+     "type": "Hat"
+    },
+    {
+     "n": "Rudi's Outfit",
+     "id": 1057442,
+     "type": "Overall"
+    },
+    {
+     "n": "Rudolph Slippers",
+     "id": 1077127,
+     "type": "Shoes"
+    },
+    {
+     "n": "Rudolph Stick",
+     "id": 1702196,
+     "type": "Weapon cover",
+     "cover": "any weapon"
+    },
+    {
+     "n": "Reindeer Hat",
+     "id": 1007078,
+     "type": "Hat"
+    },
+    {
+     "n": "Reindeer Suit",
+     "id": 1057021,
+     "type": "Overall"
+    },
+    {
+     "n": "Star Face Painting",
+     "id": 1017111,
+     "type": "Face accessory"
+    },
+    {
+     "n": "Christmas Cape",
+     "id": 1107033,
+     "type": "Cape"
+    },
+    {
+     "n": "Snowman Cape",
+     "id": 1107079,
+     "type": "Cape"
+    },
+    {
+     "n": "Snowy Christmas Label Ring",
+     "id": 1112161,
+     "type": "Ring"
+    },
+    {
+     "n": "Snowy Christmas Chat Ring",
+     "id": 1112277,
+     "type": "Ring"
+    },
+    {
+     "n": "Maplemas Light Hairband",
+     "id": 1007520,
+     "type": "Hat"
+    },
+    {
+     "n": "Red Festive Gumball",
+     "id": 1007075,
+     "type": "Hat"
+    },
+    {
+     "n": "White Festive Gumball",
+     "id": 1007076,
+     "type": "Hat"
+    },
+    {
+     "n": "Christmas Padded Jacket",
+     "id": 1047031,
+     "type": "Top"
+    },
+    {
+     "n": "Snowman Padded Jacket",
+     "id": 1047032,
+     "type": "Top"
+    },
+    {
+     "n": "Red Checkered Pants",
+     "id": 1067024,
+     "type": "Bottom"
+    },
+    {
+     "n": "White Checkered Pants",
+     "id": 1067025,
+     "type": "Bottom"
+    },
+    {
+     "n": "Fluffy Slippers",
+     "id": 1077146,
+     "type": "Shoes"
+    },
+    {
+     "n": "Snowman Mask",
+     "id": 1007326,
+     "type": "Hat"
+    },
+    {
+     "n": "Snowman Costume",
+     "id": 1057294,
+     "type": "Overall"
+    },
+    {
+     "n": "Snowman Gloves",
+     "id": 1087034,
+     "type": "Gloves"
+    },
+    {
+     "n": "Raccoon Earmuffs",
+     "id": 1007428,
+     "type": "Hat"
+    },
+    {
+     "n": "Orange Snowflake Sweater",
+     "id": 1047170,
+     "type": "Top"
+    },
+    {
+     "n": "Red Sweater",
+     "id": 1047033,
+     "type": "Top"
+    },
+    {
+     "n": "Red Plaid Duffle Coat",
+     "id": 1047216,
+     "type": "Top"
+    },
+    {
+     "n": "Red Double Coat",
+     "id": 1047030,
+     "type": "Top"
+    },
+    {
+     "n": "Preppy Red and White",
+     "id": 1047141,
+     "type": "Top"
+    },
+    {
+     "n": "Brown Bubble Jeans",
+     "id": 1067143,
+     "type": "Bottom"
+    },
+    {
+     "n": "Plaid Roll-Up Jeans",
+     "id": 1067165,
+     "type": "Bottom"
+    },
+    {
+     "n": "Two-Tone White Jeans",
+     "id": 1067187,
+     "type": "Bottom"
+    },
+    {
+     "n": "Red and Black Warm-ups",
+     "id": 1067144,
+     "type": "Bottom"
+    },
+    {
+     "n": "Neon Amulet",
+     "id": 1087051,
+     "type": "Gloves"
+    },
+    {
+     "n": "Snow Earrings",
+     "id": 1037008,
+     "type": "Earrings"
+    },
+    {
+     "n": "Santa Sack",
+     "id": 1702008,
+     "type": "Weapon cover",
+     "cover": "any weapon"
+    },
+    {
+     "n": "White Seal Pillow",
+     "id": 1702119,
+     "type": "Weapon cover",
+     "cover": "any weapon"
+    }
+   ]
+  },
+  {
+   "id": "mfc-2026-12-02",
+   "name": "Mystery Fashion Crate",
+   "start": "2026-12-02T08:00:00Z",
+   "end": "2026-12-23T07:59:00Z",
+   "endOrig": "Dec 23, 7:59 AM UTC, extended",
+   "nx": 3500,
+   "bundle": {
+    "n": 11,
+    "nx": 35000,
+    "was": 38500
+   },
+   "lasts": "7 days",
+   "rates": null,
+   "url": "https://www.nexon.com/maplestory/news/sale/49468/classic-world-cash-shop-update-dec-16",
+   "source": "Nexon's posts of 2.12 and 16.12",
+   "items": [
+    {
+     "n": "Coastal Winter Wear",
+     "id": 1057348,
+     "type": "Overall"
+    },
+    {
+     "n": "Frog Claw",
+     "id": 1702089,
+     "type": "Weapon cover",
+     "cover": "claws only"
+    },
+    {
+     "n": "Pink Angel Wing Cap",
+     "id": 1007211,
+     "type": "Hat"
+    },
+    {
+     "n": "Pink Angel Uniform",
+     "id": 1057228,
+     "type": "Overall"
+    },
+    {
+     "n": "Pink Angel Wing Shoes",
+     "id": 1077089,
+     "type": "Shoes"
+    },
+    {
+     "n": "Pink Ribbon",
+     "id": 1107030,
+     "type": "Cape"
+    },
+    {
+     "n": "Pink Angel Syringe",
+     "id": 1702260,
+     "type": "Weapon cover",
+     "cover": "any weapon"
+    },
+    {
+     "n": "Black Snowboard Helmet",
+     "id": 1007328,
+     "type": "Hat"
+    },
+    {
+     "n": "Black Snowboard Overall",
+     "id": 1057295,
+     "type": "Overall"
+    },
+    {
+     "n": "Snowboard Boots",
+     "id": 1077114,
+     "type": "Shoes"
+    },
+    {
+     "n": "Gothic Mini Hat",
+     "id": 1007205,
+     "type": "Hat"
+    },
+    {
+     "n": "Gothic Overall",
+     "id": 1057200,
+     "type": "Overall"
+    },
+    {
+     "n": "Gothic Boots",
+     "id": 1077086,
+     "type": "Shoes"
+    },
+    {
+     "n": "Gothic Headband",
+     "id": 1007206,
+     "type": "Hat"
+    },
+    {
+     "n": "Khaki Goggled Beanie",
+     "id": 1007045,
+     "type": "Hat"
+    },
+    {
+     "n": "Yellow Snowboard Top",
+     "id": 1047011,
+     "type": "Top"
+    },
+    {
+     "n": "Yellow Snowboard Pants",
+     "id": 1067010,
+     "type": "Bottom"
+    },
+    {
+     "n": "Bat Costume Hood",
+     "id": 1007627,
+     "type": "Hat"
+    },
+    {
+     "n": "Bat Costume Sweater",
+     "id": 1047271,
+     "type": "Top"
+    },
+    {
+     "n": "Dark Purple Jeans",
+     "id": 1067164,
+     "type": "Bottom"
+    },
+    {
+     "n": "Black High Tops",
+     "id": 1077151,
+     "type": "Shoes"
+    },
+    {
+     "n": "Eye Scar",
+     "id": 1017056,
+     "type": "Face accessory"
+    },
+    {
+     "n": "Angora Hat",
+     "id": 1007337,
+     "type": "Hat"
+    },
+    {
+     "n": "Pink Wool Jacket",
+     "id": 1047138,
+     "type": "Top"
+    },
+    {
+     "n": "Rolled-Up Jeans",
+     "id": 1067055,
+     "type": "Bottom"
+    },
+    {
+     "n": "Apple Bubble Gum",
+     "id": 1017092,
+     "type": "Face accessory"
+    },
+    {
+     "n": "Newspaper Cape",
+     "id": 1107043,
+     "type": "Cape"
+    },
+    {
+     "n": "Paper Boat Hat",
+     "id": 1007355,
+     "type": "Hat"
+    },
+    {
+     "n": "Red Turtleneck Sweater",
+     "id": 1047145,
+     "type": "Top"
+    },
+    {
+     "n": "Denim Skirt & Striped Sox",
+     "id": 1067100,
+     "type": "Bottom"
+    },
+    {
+     "n": "Ramling Hair Pin",
+     "id": 1007718,
+     "type": "Hat"
+    },
+    {
+     "n": "Ramling PJs",
+     "id": 1057435,
+     "type": "Overall"
+    },
+    {
+     "n": "Ramling Fur Glove",
+     "id": 1087075,
+     "type": "Gloves"
+    },
+    {
+     "n": "Ramling Slippers",
+     "id": 1077234,
+     "type": "Shoes"
+    },
+    {
+     "n": "Vintage Hoodie Jacket",
+     "id": 1047236,
+     "type": "Top"
+    },
+    {
+     "n": "Hip Hop Jeans",
+     "id": 1067026,
+     "type": "Bottom"
+    },
+    {
+     "n": "Blue Down Parka",
+     "id": 1047136,
+     "type": "Top"
+    },
+    {
+     "n": "Black Rider Jacket",
+     "id": 1047255,
+     "type": "Top"
+    },
+    {
+     "n": "Red Wild Pants",
+     "id": 1067043,
+     "type": "Bottom"
+    },
+    {
+     "n": "Bohemian Hooded Jacket",
+     "id": 1047217,
+     "type": "Top"
+    },
+    {
+     "n": "Cargo Pants",
+     "id": 1067023,
+     "type": "Bottom"
+    },
+    {
+     "n": "Big Kimono",
+     "id": 1057277,
+     "type": "Overall"
+    },
+    {
+     "n": "Navy Blue Au Luxe",
+     "id": 1057192,
+     "type": "Overall"
+    },
+    {
+     "n": "Sky Blue Padded Coat",
+     "id": 1057335,
+     "type": "Overall"
+    },
+    {
+     "n": "Japanesque Dress",
+     "id": 1057392,
+     "type": "Overall"
+    },
+    {
+     "n": "Kimono Shoes",
+     "id": 1077061,
+     "type": "Shoes"
+    },
+    {
+     "n": "Angora Mustang",
+     "id": 1047118,
+     "type": "Top"
+    },
+    {
+     "n": "White Faded Jeans",
+     "id": 1067119,
+     "type": "Bottom"
+    },
+    {
+     "n": "Snowflake Gloves",
+     "id": 1087043,
+     "type": "Gloves"
+    },
+    {
+     "n": "Orange Pea Coat",
+     "id": 1047186,
+     "type": "Top"
+    }
+   ]
+  },
   {
    "id": "mfc-2026-11-18",
    "name": "Mystery Fashion Crate",
@@ -237,7 +1156,7 @@
     {
      "n": "Moon and Sun Cape",
      "type": "Cape",
-     "note": "not in the game data yet"
+     "id": 1107026
     },
     {
      "n": "Sky Rider Jacket",
@@ -275,29 +1194,264 @@
  ],
  "sales": [
   {
-   "n": "Regular Store Permit (90 days)",
-   "nx": 100,
-   "was": 1500,
-   "end": "2026-12-09",
-   "endOrig": "start of the Dec 9 maintenance",
-   "note": "once per world",
-   "url": "https://www.nexon.com/maplestory/news/sale/47857/classic-world-cash-shop-update-nov-18"
+   "n": "Aurora Mystery Fashion Crate",
+   "nHe": "Aurora Mystery Fashion Crate",
+   "nx": 20,
+   "unit": "stamps",
+   "end": "2027-01-13T07:59:00Z",
+   "note": "Aurora Stamp Shop, season 1. You get one stamp for each unwanted crate item you exchange; season 1 stamps expire on the same date",
+   "noteHe": "‏Aurora Stamp Shop, עונה 1. מקבלים חותמת אחת על כל פריט קופסה שמחליפים; גם החותמות של עונה 1 פגות באותו מועד",
+   "url": "https://www.nexon.com/maplestory/news/sale/49982/classic-world-cash-shop-update-dec-30"
+  },
+  {
+   "n": "Mystery Palette Exchange Coupon",
+   "nHe": "Mystery Palette Exchange Coupon",
+   "nx": 5,
+   "unit": "stamps",
+   "end": "2027-01-13T07:59:00Z",
+   "note": "Aurora Stamp Shop: randomly recolors one dyeable item",
+   "noteHe": "‏Aurora Stamp Shop: משנה באקראי את הצבע של פריט אחד שאפשר לצבוע",
+   "url": "https://www.nexon.com/maplestory/news/sale/49982/classic-world-cash-shop-update-dec-30"
+  },
+  {
+   "n": "Palette Cleanser Exchange Coupon",
+   "nHe": "Palette Cleanser Exchange Coupon",
+   "nx": 10,
+   "unit": "stamps",
+   "end": "2027-01-13T07:59:00Z",
+   "note": "Aurora Stamp Shop: returns a dyed item to its original color",
+   "noteHe": "‏Aurora Stamp Shop: מחזיר פריט צבוע לצבע המקורי",
+   "url": "https://www.nexon.com/maplestory/news/sale/49982/classic-world-cash-shop-update-dec-30"
+  },
+  {
+   "n": "Holiday Store Permit (30 days)",
+   "nHe": "Holiday Store Permit (30 ימים)",
+   "nx": 1200,
+   "start": "2026-12-09T19:00:00Z",
+   "end": "2026-12-30T07:59:00Z",
+   "note": "holiday store, up to 18 items",
+   "noteHe": "חנות חג, עד 18 פריטים",
+   "url": "https://www.nexon.com/maplestory/news/sale/49468/classic-world-cash-shop-update-dec-16"
+  },
+  {
+   "n": "Green Christmas Recharger Chair",
+   "nHe": "Green Christmas Recharger Chair",
+   "nx": 150,
+   "unit": "stamps",
+   "start": "2026-12-09T19:00:00Z",
+   "end": "2026-12-29T23:59:00Z",
+   "note": "Aurora Stamp Shop holiday deal",
+   "noteHe": "מבצע חג ב-Aurora Stamp Shop",
+   "url": "https://www.nexon.com/maplestory/news/sale/49468/classic-world-cash-shop-update-dec-16"
+  },
+  {
+   "n": "Red Christmas Recharger Chair",
+   "nHe": "Red Christmas Recharger Chair",
+   "nx": 150,
+   "unit": "stamps",
+   "start": "2026-12-09T19:00:00Z",
+   "end": "2026-12-29T23:59:00Z",
+   "note": "Aurora Stamp Shop holiday deal",
+   "noteHe": "מבצע חג ב-Aurora Stamp Shop",
+   "url": "https://www.nexon.com/maplestory/news/sale/49468/classic-world-cash-shop-update-dec-16"
+  },
+  {
+   "n": "Christmas Tree effect",
+   "nHe": "Christmas Tree effect",
+   "nx": 200,
+   "unit": "stamps",
+   "start": "2026-12-09T19:00:00Z",
+   "end": "2026-12-29T23:59:00Z",
+   "note": "Aurora Stamp Shop holiday deal",
+   "noteHe": "מבצע חג ב-Aurora Stamp Shop",
+   "url": "https://www.nexon.com/maplestory/news/sale/49468/classic-world-cash-shop-update-dec-16"
+  },
+  {
+   "n": "Snowman effect",
+   "nHe": "Snowman effect",
+   "nx": 200,
+   "unit": "stamps",
+   "start": "2026-12-09T19:00:00Z",
+   "end": "2026-12-29T23:59:00Z",
+   "note": "Aurora Stamp Shop holiday deal",
+   "noteHe": "מבצע חג ב-Aurora Stamp Shop",
+   "url": "https://www.nexon.com/maplestory/news/sale/49468/classic-world-cash-shop-update-dec-16"
   },
   {
    "n": "Beauty Essentials Pack",
+   "nHe": "Beauty Essentials Pack",
    "nx": 5900,
    "was": 12500,
-   "note": "once per world, no end date",
+   "note": "once per world; no end date in Nexon's post of 18.11",
+   "noteHe": "פעם אחת בכל עולם; בפוסט של נקסון מ-18.11 אין תאריך סיום",
    "url": "https://www.nexon.com/maplestory/news/sale/47857/classic-world-cash-shop-update-nov-18"
   },
   {
    "n": "10-day equip covers",
+   "nHe": "כיסויי ציוד ל-10 ימים",
    "nx": "700-1,200",
-   "note": "until further notice",
+   "note": "until further notice, per Nexon's post of 18.11",
+   "noteHe": "עד להודעה חדשה, לפי הפוסט של נקסון מ-18.11",
    "url": "https://www.nexon.com/maplestory/news/sale/47857/classic-world-cash-shop-update-nov-18"
   }
  ],
  "styles": [
+  {
+   "kind": "hair",
+   "coupon": "Mystery Hair Coupon",
+   "nx": 5500,
+   "start": "2026-12-30T08:00:00Z",
+   "end": "2027-01-13T07:59:00Z",
+   "names": {
+    "m": [
+     "Ballad Hair",
+     "Astro",
+     "Pop Star Layered Hair",
+     "Waxed Hair",
+     "Prince Ponytail",
+     "Babish Hair"
+    ],
+    "f": [
+     "Muse Hair",
+     "Miru Hair",
+     "Siren Hair",
+     "Long Tied Hair",
+     "Sugar Bubble Hair",
+     "Danika Hair"
+    ]
+   },
+   "url": "https://www.nexon.com/maplestory/news/sale/49982/classic-world-cash-shop-update-dec-30"
+  },
+  {
+   "kind": "face",
+   "coupon": "Mystery Face Coupon",
+   "nx": 3500,
+   "start": "2026-12-30T08:00:00Z",
+   "end": "2027-01-13T07:59:00Z",
+   "names": {
+    "m": [
+     "Dewy-Eyed Face",
+     "Innocent Face",
+     "Glittering Face",
+     "Sharp Eyes",
+     "Crescent Eye Face",
+     "MC Face"
+    ],
+    "f": [
+     "Dewy-Eyed Face",
+     "Wounded Look",
+     "Puppy-Eyed Face",
+     "Piercing Gaze",
+     "Eyeline Face",
+     "Mopey Face"
+    ]
+   },
+   "url": "https://www.nexon.com/maplestory/news/sale/49982/classic-world-cash-shop-update-dec-30"
+  },
+  {
+   "kind": "hair",
+   "coupon": "Mystery Hair Coupon",
+   "nx": 5500,
+   "start": "2026-12-23T08:00:00Z",
+   "end": "2026-12-30T07:59:00Z",
+   "names": {
+    "m": [
+     "Maestro Hair",
+     "Alex Hair",
+     "Hooligan Hair",
+     "Modern Samurai Hair",
+     "Spiky Bangs Hair",
+     "Boy Band Cut"
+    ],
+    "f": [
+     "Iris Hair",
+     "Antennae-For-Girls",
+     "Hime Hair",
+     "Long Pigtails Hair",
+     "Long with Bangs",
+     "Lilac Hair"
+    ]
+   },
+   "url": "https://www.nexon.com/maplestory/news/sale/49640/classic-world-cash-shop-update-dec-23"
+  },
+  {
+   "kind": "face",
+   "coupon": "Mystery Face Coupon",
+   "nx": 3500,
+   "start": "2026-12-23T08:00:00Z",
+   "end": "2026-12-30T07:59:00Z",
+   "names": {
+    "m": [
+     "Teary-Eyed Face",
+     "Starling Face",
+     "Starlight Eyes Face",
+     "Fearful Glance",
+     "Hoi Poi Face",
+     "Glancing Face"
+    ],
+    "f": [
+     "Teary-Eyed Face",
+     "Starling Face",
+     "Sulky Face",
+     "Blushed Face",
+     "Kitty Cat",
+     "Saucy Face"
+    ]
+   },
+   "url": "https://www.nexon.com/maplestory/news/sale/49640/classic-world-cash-shop-update-dec-23"
+  },
+  {
+   "kind": "hair",
+   "coupon": "Mystery Hair Coupon",
+   "nx": 5500,
+   "start": "2026-12-09T19:00:00Z",
+   "end": "2026-12-23T07:59:00Z",
+   "names": {
+    "m": [
+     "Melon Hair",
+     "Shaggy Wax",
+     "Unbalanced",
+     "Shaggy Star Hair",
+     "Overgrown Hair",
+     "Windblown Wave Hair"
+    ],
+    "f": [
+     "Nymph Hair",
+     "Flower Bun",
+     "Double Hoop Hair",
+     "Lilin Hair",
+     "Sylph Hair",
+     "Moonlight Fairy Hair"
+    ]
+   },
+   "url": "https://www.nexon.com/maplestory/news/sale/49468/classic-world-cash-shop-update-dec-16"
+  },
+  {
+   "kind": "face",
+   "coupon": "Mystery Face Coupon",
+   "nx": 3500,
+   "start": "2026-12-09T19:00:00Z",
+   "end": "2026-12-23T07:59:00Z",
+   "names": {
+    "m": [
+     "Patissier Face",
+     "Refreshing Face",
+     "Gentle Face",
+     "Bulbous-Eyed Face",
+     "Neatly Kempt Face",
+     "Foxy Eyes Face"
+    ],
+    "f": [
+     "Patissiere Face",
+     "Elegant Lady Face",
+     "Insolent Face",
+     "Cutie Pie Face",
+     "Spica Face",
+     "Poker Face"
+    ]
+   },
+   "url": "https://www.nexon.com/maplestory/news/sale/49468/classic-world-cash-shop-update-dec-16"
+  },
   {
    "kind": "skin",
    "coupon": "Signature Skin Color Coupon",

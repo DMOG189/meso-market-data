@@ -123,6 +123,8 @@ def config(base, slug=None, lang=None):
         cfg.update(huntBase=base + "hunt/", huntV=HUNT_V)
     if DISCORD_APP:
         cfg["discordAppId"] = DISCORD_APP
+    if CONF.get("discordTrade"):  # only after supabase/discord_trade.sql has run
+        cfg["discordTrade"] = True
     if DISCORD_INVITE:
         cfg["discordInvite"] = DISCORD_INVITE
     if lang:

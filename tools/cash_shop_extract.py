@@ -1,7 +1,7 @@
 """NX / Cash Shop items for MapleCharts: data/cash-shop.json.
 
 Sources:
-  data/cash-shop-manual.json  - the current crate (from the in-game Cash Shop, names checked against game data), sales, skin colors.
+  data/cash-shop-manual.json  - the hand-checked crates, rates, styles and sales, each from Nexon's own post (names checked against game data).
   MapleClassic Wiki (CC BY-NC-SA 4.0) "Update:" pages of the Cash Shop updates: earlier Mystery Fashion Crate
   rotations (items, NX price, dates) and the Mystery hair/face styles per gender. Each links Nexon's post.
 Item type comes from data/wiki.json (or the manual list). Runs with the Build site workflow; if the wiki is down,
@@ -110,6 +110,13 @@ def wiki_part(witems):
     return crates, styles
 
 
+def same(a, b, key):
+    if a.get(key) != b.get(key):
+        return False
+    day = lambda x: datetime.date.fromisoformat(x["start"][:10])  # noqa: E731
+    return abs((day(a) - day(b)).days) <= 1
+
+
 def main():
     man = json.load(open("data/cash-shop-manual.json", encoding="utf-8"))
     witems = json.load(open("data/wiki.json", encoding="utf-8"))["items"] if os.path.exists("data/wiki.json") else {}
@@ -125,6 +132,9 @@ def main():
     for c in wcrates:
         for it in c["items"]:
             it["g"] = gender_of(it.get("id"))
+    # The hand-checked list wins: a wiki rotation of the same crate (or coupon) that starts within a day of it is a repeat.
+    wcrates = [c for c in wcrates if not any(same(c, m, "name") for m in man["crates"])]
+    wstyles = [s for s in wstyles if not any(same(s, m, "coupon") for m in man.get("styles", []))]
     crates = sorted(man["crates"] + wcrates, key=lambda c: c["start"], reverse=True)
     styles = sorted(man.get("styles", []) + wstyles, key=lambda x: x["start"], reverse=True)
     doc = {"updatedAt": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
